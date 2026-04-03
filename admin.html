@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Darkencuts Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 style="text-align:center">Admin Panel</h1>
+
+<div class="adminBox">
+<input type="text" id="imgurl" placeholder="Paste image URL">
+<button onclick="addImage()">Add To Portfolio</button>
+</div>
+
+<p style="text-align:center">Use Google Drive share link for images.</p>
+
+<script>
+function addImage(){
+let url = document.getElementById("imgurl").value
+let list = JSON.parse(localStorage.getItem("portfolio") || "[]")
+list.push(url)
+localStorage.setItem("portfolio", JSON.stringify(list))
+alert("Image Added")
+}
+</script>
+
+</body>
+</html>
